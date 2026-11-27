@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Teo Berbic — Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a120e;
+      --fog: rgba(36, 190, 80, 0.5);
+      --glass: rgba(14, 28, 22, 0.58);
+      --stroke: rgba(210, 240, 220, 0.16);
+      --stroke-strong: rgba(180, 255, 200, 0.38);
+      --text: #e9f3ec;
+      --muted: #9bb3a4;
+      --dim: #6d8576;
+      --green: #4dff88;
+      --glow: 0 0 24px rgba(70, 255, 140, 0.18);
+      --radius: 18px;
+      --font: "Outfit", "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+      --header-h: 96px;
+      --pad: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      font-family: var(--font);
+      font-weight: 300;
+      min-height: 100%;
+      overflow-x: hidden;
+      letter-spacing: 0.01em;
+      background: var(--bg);
+    }
+    .atmosphere {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden; background: #141715;
+    }
+    .atmosphere::before {
+      content: ""; position: absolute; inset: -25%;
+      background: radial-gradient(ellipse 32% 56% at 34% 51%, #788746 0%, #495533 38%, transparent 76%),
+                  radial-gradient(ellipse 31% 38% at 78% 70%, #414b35, transparent 82%);
+      animation: olive-current 9s ease-in-out infinite alternate;
+    }
+    @keyframes olive-current {
+      from { transform: translate(-10%, 4%) rotate(-8deg); }
+      to { transform: translate(13%, -5%) rotate(9deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .atmosphere::before { animation: none; }
+    }
+    .wrap { position: relative; z-index: 1; min-height: 100dvh; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      min-height: var(--header-h);
+      display: flex; flex-direction: column; justify-content: center; gap: 10px;
+      padding: 10px var(--pad);
+      background: linear-gradient(180deg, rgba(8, 16, 12, 0.88), rgba(8, 16, 12, 0.45) 80%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .header-row {
+      display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 22px;
+      width: 100%; max-width: 900px; margin: 0 auto;
+    }
+    .brand {
+      font-weight: 400; font-size: 14px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text); text-decoration: none;
+      min-height: 44px; display: inline-flex; align-items: center;
+    }
+    .brand-sub { display: none; color: var(--muted); font-weight: 300; letter-spacing: 0; text-transform: none; font-size: 13px; margin-left: 10px; }
+    nav { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
+    nav a, .btn, .back-btn {
+      appearance: none; border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.03); color: var(--text);
+      font: inherit; font-size: 13px; font-weight: 400; letter-spacing: 0.04em;
+      padding: 10px 14px; min-height: 44px; border-radius: 999px;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
+    nav a.is-active, nav a:hover, .btn:hover, .back-btn:hover {
+      border-color: var(--stroke-strong);
+      background: rgba(80, 255, 140, 0.08);
+      box-shadow: var(--glow);
+    }
+    .btn-solid {
+      background: linear-gradient(180deg, rgba(70, 220, 120, 0.28), rgba(30, 140, 70, 0.22));
+      border-color: rgba(120, 255, 170, 0.35);
+    }
+    .btn:focus-visible, .back-btn:focus-visible, nav a:focus-visible, .node:focus-visible, .brand:focus-visible {
+      outline: 2px solid var(--green); outline-offset: 3px;
+    }
+    .btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+
+    .views { position: relative; padding: 0 var(--pad) 56px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .view.enter { animation: viewIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    h1, h2, h3, h4 { color: #e3e7ec; }
+    .page h1 { color: #e3e7ec; }
+    .hero { max-width: 900px; margin-inline: auto; padding: clamp(40px, 8vw, 100px) 0 34px; }
+    .hero-name { font-size: clamp(38px, 9vw, 76px); font-weight: 500; letter-spacing: -0.035em; color: #f5f7ed; line-height: 1.05; }
+    .hero-sub { margin-top: 10px; font-size: clamp(16px, 3.4vw, 22px); font-weight: 300; color: #b9c0c9; }
+    .hero .home-lede { margin: 14px 0 0; font-size: 17px; line-height: 1.6; max-width: 58ch; }
+    .hero-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    body.is-home header { display: none; }
+    .home-lede {
+      font-size: 14px; line-height: 1.45; color: #c5d6cb;
+      max-width: 640px; margin: 4px 0 16px;
+    }
+
+    /* Graph */
+    .graph {
+      position: relative;
+      width: 100%;
+      height: 1240px;
+      overflow: visible;
+    }
+    .wires {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      overflow: visible; pointer-events: none; z-index: 1;
+    }
+    .wire {
+      fill: none; stroke: url(#wireGrad); stroke-width: 1.6;
+      stroke-linecap: round; filter: url(#wireGlow); opacity: 0.9;
+    }
+    .wire.is-hot { stroke: #b5ffcc; stroke-width: 2; opacity: 1; }
+    .wire-label { font-family: var(--font); font-size: 10px; font-weight: 400; letter-spacing: 0.06em; fill: #cfe6d6; }
+    .wire-label-bg { fill: rgba(8, 18, 12, 0.78); stroke: rgba(180, 255, 200, 0.1); stroke-width: 1; }
+
+    .node {
+      position: absolute; z-index: 2;
+      width: 220px; min-height: 52px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(22, 42, 32, 0.96), rgba(12, 26, 20, 0.94));
+      border: 1px solid var(--stroke);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.05);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: inherit; text-align: left; font: inherit;
+      opacity: 0; transform: translateY(16px);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.45s ease, opacity 0.6s ease, background 0.3s ease;
+    }
+    .node.in { opacity: 1; transform: none; }
+    .node.is-btn { cursor: pointer; }
+    .node.is-hub {
+      background: linear-gradient(180deg, rgba(28, 70, 46, 0.95), rgba(14, 32, 22, 0.95));
+      border-color: rgba(140, 255, 180, 0.28);
+      min-height: 48px; padding: 10px 14px;
+      cursor: default;
+    }
+    .node.is-placeholder {
+      border-style: dashed; background: rgba(14, 28, 22, 0.9);
+      cursor: default; box-shadow: none;
+    }
+    .node.tone-fill {
+      background: linear-gradient(180deg, rgba(28, 90, 50, 0.35) 0%, rgba(18, 70, 40, 0.55) 55%, rgba(20, 110, 55, 0.7) 100%);
+      border-color: rgba(140, 255, 180, 0.28);
+    }
+    .node.is-btn:hover, .node.is-btn:focus-visible {
+      border-color: var(--stroke-strong);
+      box-shadow: 0 0 0 1px rgba(120, 255, 170, 0.12), 0 12px 48px rgba(40, 180, 90, 0.16), var(--glow);
+    }
+    .node-top { display: flex; align-items: center; gap: 10px; }
+    .icon {
+      width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #dffbe8;
+    }
+    .icon svg { width: 18px; height: 18px; display: block; }
+    .node-copy { flex: 1; min-width: 0; padding-right: 4px; display: flex; flex-direction: column; gap: 2px; }
+    .node-title { color: #e3e7ec; display: block; font-size: 14px; font-weight: 500; line-height: 1.25; }
+    .node-sub { display: block; font-size: 11.5px; color: #b9c0c9; font-weight: 300; line-height: 1.3; }
+    .node.is-hub .node-title {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .badge { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; color: var(--green); }
+    .badge svg { width: 18px; height: 18px; display: block; filter: drop-shadow(0 0 6px rgba(80,255,140,0.6)); }
+    .port {
+      position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      background: #0d1a12; border: 1.5px solid rgba(180, 255, 200, 0.55);
+      box-shadow: 0 0 8px rgba(80, 255, 140, 0.35); z-index: 3;
+    }
+    .port-in { left: 50%; top: -7px; transform: translateX(-50%); }
+    .port-out { left: 50%; bottom: -7px; transform: translateX(-50%); }
+    .port-out, .port-plus {
+      left: 50%; right: auto; top: auto;
+      bottom: -8px; transform: translateX(-50%);
+    }
+    .port-plus {
+      display: grid; place-items: center; color: #d6ffe4; font-size: 11px;
+      width: 16px; height: 16px; background: #102018;
+    }
+
+    /* Subpages */
+    .page { max-width: 760px; margin: 0 auto; padding-top: 8px; }
+    .page-wide { max-width: 900px; }
+    .back-btn { margin-bottom: 20px; }
+    .kicker { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .page h1 { font-weight: 300; font-size: clamp(32px, 8vw, 52px); letter-spacing: -0.03em; line-height: 1.05; color: #f4fbf6; }
+    .lede { margin-top: 8px; color: var(--muted); font-size: 16px; }
+    .status-pill {
+      display: inline-flex; margin-top: 14px; padding: 5px 12px; min-height: 28px;
+      border-radius: 999px; border: 1px solid rgba(120, 255, 170, 0.28);
+      background: rgba(60, 200, 110, 0.1); color: #c8ffd8; font-size: 12px; font-weight: 400;
+    }
+    .prose { margin-top: 22px; font-size: 16px; line-height: 1.65; color: #d5e6db; }
+    .prose p + p { margin-top: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip {
+      font-size: 12px; font-weight: 400; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--stroke); color: #d7eadc; background: rgba(255,255,255,0.03);
+    }
+    .page-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .gallery { margin-top: 32px; }
+    .gallery h2 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400; color: var(--muted); margin-bottom: 12px; }
+    .shots { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    .shot {
+      min-height: 160px; border-radius: 16px;
+      border: 1px dashed rgba(180, 220, 200, 0.28);
+      background: linear-gradient(180deg, rgba(20, 40, 30, 0.4), rgba(12, 24, 18, 0.5));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--dim); text-align: center; padding: 20px; gap: 6px; overflow: hidden;
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
+    .shot img { cursor: zoom-in; }
+    .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(4,10,8,.94); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 16px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 86vh; object-fit: contain; border-radius: 10px; }
+    .lightbox .lb-cap { color: #b9c0c9; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+    .lightbox .lb-x { position: absolute; top: 12px; right: 16px; color: #e3e7ec; font-size: 28px; line-height: 1; }
+    .shot .cap { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .shot .ph { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .skill-grid, .repo-grid { display: grid; gap: 14px; margin-top: 24px; }
+    .card {
+      border-radius: var(--radius); padding: 20px;
+      background: linear-gradient(180deg, rgba(22, 42, 32, 0.96), rgba(12, 26, 20, 0.94));
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(16px);
+    }
+    .card h2 { color: #e3e7ec; font-size: 18px; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .card p { color: #c5d6cb; font-size: 14px; line-height: 1.5; }
+    .priv {
+      display: inline-flex; margin-top: 10px; font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #c8ffd8; border: 1px solid rgba(120,255,170,0.25);
+      border-radius: 999px; padding: 4px 8px;
+    }
+    .empty {
+      margin-top: 28px; min-height: 240px; border-radius: 18px;
+      border: 1px dashed rgba(180, 220, 200, 0.28);
+      background: rgba(14, 28, 22, 0.4);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; text-align: center; padding: 32px;
+    }
+    .empty strong { font-weight: 400; font-size: 20px; }
+    .empty p { color: var(--muted); }
+    .pdf-frame {
+      margin-top: 24px; width: 100%; height: 70vh; min-height: 420px;
+      border: 1px solid var(--stroke); border-radius: 16px; background: #0d1612;
+    }
+
+    footer.mini {
+      max-width: 900px; margin: 40px auto 0; padding-top: 20px;
+      border-top: 1px solid var(--stroke); color: var(--dim); font-size: 13px;
+    }
+
+    html.no-enter-anim .node { opacity: 1; transform: none; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+    html.no-enter-anim .wire { transition: none; }
+    html.no-enter-anim .view.enter { animation: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .node { opacity: 1; transform: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+      .view.enter { animation: none; }
+      .wire { transition: none !important; }
+    }
+
+    /* Phone list (replaces graph under 800px) */
+    .mlist { display: none; }
+    @media (max-width: 799px) {
+      .graph { display: none; }
+      .mlist { display: block; }
+      .home-lede { font-size: 15px; line-height: 1.5; }
+      .m-group { margin-top: 26px; }
+      .m-tree { position: relative; }
+      .m-wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 1; }
+      .m-wire { fill: none; stroke: #8cffb0; stroke-width: 1.6; stroke-linecap: round; opacity: 0.85; filter: drop-shadow(0 0 3px rgba(80,255,140,0.55)); }
+      .m-hub {
+        position: relative; z-index: 2; display: flex; align-items: center; gap: 12px;
+        padding: 12px 14px; border-radius: var(--radius); border: 1px solid rgba(140, 255, 180, 0.28);
+        background: linear-gradient(180deg, rgba(28, 70, 46, 0.95), rgba(14, 32, 22, 0.95));
+      }
+      .m-hub .node-title { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+      .m-kids { margin-left: 32px; padding-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+      .m-port {
+        position: absolute; width: 12px; height: 12px; border-radius: 50%; z-index: 3;
+        background: #0d1a12; border: 1.5px solid rgba(180,255,200,0.55); box-shadow: 0 0 8px rgba(80,255,140,0.35);
+      }
+      .m-card .m-port { left: -6px; top: 50%; transform: translateY(-50%); }
+      .m-port-out { left: 20px; bottom: -6px; }
+      .m-card {
+        position: relative; z-index: 2;
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        padding: 14px; min-height: 64px;
+        border-radius: var(--radius); border: 1px solid var(--stroke);
+        background: linear-gradient(180deg, rgba(22, 42, 32, 0.96), rgba(12, 26, 20, 0.94));
+        color: inherit; font: inherit; text-align: left; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .m-card:active { border-color: var(--stroke-strong); background: rgba(80, 255, 140, 0.08); }
+      .m-card.ph { border-style: dashed; opacity: 0.6; cursor: default; }
+      .m-card .node-copy, .m-hub .node-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .m-card .chev { color: var(--dim); font-size: 18px; flex: 0 0 auto; }
+      .m-card .m-tick { width: 16px; height: 16px; color: var(--green); flex: 0 0 auto; }
+      .m-card .m-tick svg { width: 16px; height: 16px; display: block; }
+    }
+
+    /* Desktop */
+    .sections { display: grid; gap: 14px; margin: 24px 0; }
+    .sec p { margin-top: 8px; line-height: 1.55; }
+    .sec .tldr { color: #e3e7ec; font-size: 15px; }
+    .sec .tldr strong { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #b9c0c9; margin-right: 8px; font-weight: 500; }
+    @media (min-width: 800px) {
+      :root { --header-h: 64px; --pad: 28px; }
+      header { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 var(--pad); }
+      .brand { font-size: 15px; }
+      .brand-sub { display: inline; }
+      nav a, .btn, .back-btn { min-height: 40px; padding: 8px 14px; }
+      .graph { height: 920px; }
+
+      .home-lede { margin: 8px 0 12px; font-size: 15px; }
+      .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .node { width: 230px; }
+    }
+    [data-branch][hidden] { display: none; }
+    .m-hub, .node.is-hub { cursor: pointer; }
+    .m-hub { width: 100%; text-align: left; color: inherit; font: inherit; }
+    .chips:empty { display: none; }
+    ::selection { background: #c1df8a; color: #192017; }
+    :where(a, button, video):focus-visible {
+      outline: 2px solid #d5efa8;
+      outline-offset: 4px;
+    }
+    .node.is-hub, .m-hub {
+      background: linear-gradient(150deg, rgb(143 166 115 / 28%), rgb(28 39 27 / 84%) 68%);
+      border-color: rgb(209 231 183 / 34%);
+      border-radius: 14px;
+    }
+    :is(.node.is-hub, .m-hub)[aria-expanded="true"] {
+      border-color: #a9c680;
+    }
+    .toggle-sign { color: #d5efa8; }
+    .page h1 { font-weight: 500; text-wrap: balance; }
+    .prose { max-width: 69ch; }
+    .gallery { margin-top: 44px; }
+    .gallery h2 {
+      font-size: 21px;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      color: var(--text);
+    }
+    .shot { min-width: 0; }
+    .shot:has(img, video) {
+      padding: 0;
+      border-style: solid;
+      gap: 0;
+    }
+    .shot:has(video) { grid-column: 1 / -1; }
+    .shot img, .shot video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #0c100d;
+    }
+    .shot .cap {
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "name name" "intro portrait";
+      align-items: center;
+      max-width: 1140px;
+      padding: clamp(24px, 5vw, 62px) 0 0;
+      border-bottom: 1px solid var(--stroke);
+    }
+    .hero-name {
+      grid-area: name;
+      font-size: clamp(46px, 13.6vw, 176px);
+      font-weight: 600;
+      line-height: .94;
+      letter-spacing: -.065em;
+      color: #eef2d8;
+    }
+    .hero-portrait {
+      grid-area: portrait;
+      align-self: end;
+      margin-top: 18px;
+      z-index: 1;
+    }
+    .hero-portrait img { display: block; width: 100%; height: auto; }
+    .hero-intro { grid-area: intro; padding: 24px 14px 32px 0; }
+    .hero-sub { color: #f1f5df; font-size: clamp(24px, 4vw, 40px); line-height: 1.1; text-wrap: balance; }
+    .hero-nav .btn { background: rgb(186 208 148 / 9%); }
+    .projects-title { max-width: 1140px; margin: 36px auto 14px; font-size: 26px; font-weight: 500; }
+    @media (max-width: 679px) {
+      .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "portrait" "intro"; }
+      .hero-portrait { width: min(100%, 370px); margin: 16px auto 0; }
+      .hero-intro { padding: 14px 0 26px; }
+      .hero-nav { margin-top: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <div class="header-row">
+        <a class="brand" href="#/" id="home-link">Teo Berbic<span class="brand-sub">Entrepreneur and builder</span></a>
+        <nav aria-label="Site">
+          <a href="#/skills" data-nav="skills">Skills</a>
+          <a href="#/github" data-nav="github">GitHub</a>
+          <a href="#/resume" data-nav="resume">Resume</a>
+          <a href="https://www.linkedin.com/in/teo-berbic" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="views">
+      <section class="view active" id="view-home" data-view="home">
+        <div class="hero">
+          <h1 class="hero-name">Teo Berbic</h1>
+          <div class="hero-portrait">
+            <img src="shots/teo-lab-original.png" width="1130" height="848" alt="Teo holding a white marker beside another person in the computer science lab">
+          </div>
+          <div class="hero-intro">
+            <p class="hero-sub">I build automations and dashboards.</p>
+            <p class="home-lede">I’m a Graduate Assistant at the Endicott College Entrepreneurship Center and a cofounder of simplifyAi.</p>
+            <nav class="hero-nav" aria-label="Portfolio links">
+              <a class="btn" href="#/skills">Skills</a>
+              <a class="btn" href="#/github">GitHub</a>
+              <a class="btn" href="#/resume">Résumé</a>
+              <a class="btn" href="https://www.linkedin.com/in/teo-berbic" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </nav>
+          </div>
+        </div>
+        <h2 class="projects-title">Projects</h2>
+        <div class="graph" id="graph" aria-label="Project graph">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+        </div>
+        <div class="mlist" id="mlist"></div>
+      </section>
+
+      <section class="view" id="view-project" data-view="project"></section>
+      <section class="view" id="view-skills" data-view="skills"></section>
+      <section class="view" id="view-github" data-view="github"></section>
+      <section class="view" id="view-resume" data-view="resume"></section>
+    </div>
+  </div>
+
+  <script>
+  /* ============================================================
+     Data — add or drop items here, then adjust LINKS / positions.
+     x,y = desktop % of the graph; mx,my,mw = mobile % (mw optional).
+     ============================================================ */
+
+  const RESUME_URL = "Teo-Berbic-Resume.pdf"; // Drop a PDF URL or relative path later.
+
+  const HUBS = [
+    { id: "hub-school", name: "School", sub: "Thesis and class work", icon: "school", x: 3, y: 4, mx: 18, my: 1, mw: 64 },
+    { id: "hub-personal", name: "Personal", sub: "Tools I run myself", icon: "agent", x: 28, y: 4, mx: 18, my: 26, mw: 64 },
+    { id: "hub-brand", name: "Brand", sub: "Software for the brand", icon: "layout", x: 53, y: 4, mx: 18, my: 49, mw: 64 },
+    { id: "hub-agency", name: "Automation agency", sub: "simplifyAi and related work", icon: "workflow", x: 77, y: 4, mx: 10, my: 77, mw: 80 }
+  ];
+
+  const PROJECTS = [
+    {
+      id: "sscd",
+      name: "SSCD",
+      sub: "CS senior thesis",
+      status: "Completed thesis",
+      badge: true,
+      cluster: "school",
+      icon: "db",
+      x: 3, y: 30, mx: 18, my: 9.5, mw: 64,
+      stack: ["Vite", "React", "Express", "MongoDB", "Apify"],
+      links: [{ label: "Code on GitHub", href: "https://github.com/teoberbic/teoberbic.senior.capstone" }],
+      screenshots: [{ caption: "Dashboard" }, { caption: "Brand analytics" }],
+      body: [
+        "SSCD is my computer science senior thesis: a full-stack competitor dashboard with a Vite and React frontend, an Express API, MongoDB, and Apify for scraping.",
+        "I wrote API routes so the interface can request brand and product analytics from the backend and render them directly. In development, the frontend talks to that API through a Vite proxy.",
+        "A local launcher starts the backend and the dashboard together. The scraper uses Apify; the database in the version I ran was a local MongoDB instance."
+      ]
+    },
+    {
+      id: "csc302",
+      name: "Brand Organization app",
+      sub: "CSC302 web app",
+      status: "Course project",
+      badge: true,
+      cluster: "school",
+      icon: "chart",
+      x: 3, y: 52, mx: 18, my: 17.5, mw: 64,
+      stack: ["PHP", "JavaScript", "AJAX", "SQLite"],
+      links: [{ label: "Code on GitHub", href: "https://github.com/teoberbic/csc302fa24-berbic-project" }],
+      screenshots: [
+        { video: "shots/web-dev-2-demo.mp4", caption: "Web Development II project" }
+      ],
+      body: [
+        "A web app for tracking a brand's ideas and to-do items. Both pages support adding, editing and deleting, and the home page shows upcoming to-dos on a calendar.",
+        "The frontend uses AJAX calls to PHP API endpoints backed by a SQLite database. It was hosted on the Endicott CS server, which is not publicly reachable, so the code is the thing to look at."
+      ]
+    },
+    {
+      id: "school-more",
+      name: "Other Coursework",
+      sub: "Games, mobile apps and computer architecture",
+      status: "7 repos",
+      badge: false,
+      cluster: "school",
+      icon: "school",
+      x: 3, y: 74, mx: 18, my: 25, mw: 64,
+      stack: ["Java", "LibGDX", "Maven", "HTML", "CSS", "JavaScript"],
+      links: [{ label: "All repos on GitHub", href: "https://github.com/teoberbic?tab=repositories" }],
+      screenshots: [
+        { video: "shots/comp-arch-nov.mp4", caption: "Computer Architecture mini project — November 2023" },
+        { video: "shots/comp-arch-dec.mp4", caption: "Computer Architecture mini project — December 2023" },
+        { video: "shots/fragrance-app.mp4", caption: "Fragrance app — Mobile Apps final project" }
+      ],
+      repos: [
+        {
+          name: "TriviaGame",
+          text: "A Java trivia game built with the LibGDX game framework for my Visual Programming 2 final. It builds with Gradle and runs as a desktop app.",
+          href: "https://github.com/teoberbic/TriviaGame"
+        },
+        {
+          name: "FinalProject-Visual1",
+          text: "My final project for Visual Programming 1, written in Java. It is set up as a Maven project.",
+          href: "https://github.com/teoberbic/FinalProject-Visual1"
+        },
+        {
+          name: "Call of Duty Zombies site",
+          text: "A website about Call of Duty Zombies, built as a web design final project in HTML, CSS and JavaScript. It is live on GitHub Pages.",
+          href: "https://github.com/teoberbic/callofdutyzombies",
+          live: "https://teoberbic.github.io/callofdutyzombies/"
+        },
+        {
+          name: "Drake video gallery",
+          text: "A video gallery page built with HTML, CSS and JavaScript. It is live on GitHub Pages.",
+          href: "https://github.com/teoberbic/drakevideogallery",
+          live: "https://teoberbic.github.io/drakevideogallery/"
+        },
+        {
+          name: "Digital clock",
+          text: "A small JavaScript clock that updates live in the browser. It is live on GitHub Pages.",
+          href: "https://github.com/teoberbic/digitalclock",
+          live: "https://teoberbic.github.io/digitalclock/"
+        },
+        {
+          name: "Responsive site",
+          text: "A site built to resize cleanly from phone to desktop screens. It is live on GitHub Pages.",
+          href: "https://github.com/teoberbic/responsivesite",
+          live: "https://teoberbic.github.io/responsivesite/"
+        },
+        {
+          name: "CSS layout exercises",
+          text: "An introduction to CSS grid layouts, plus the Shape Up page rebuilt with flexbox. These are early layout practice from 2023.",
+          href: "https://github.com/teoberbic/grids"
+        }
+      ],
+      body: [
+        "The rest of my school work, from Java courses and early web design classes. The newest and largest project is the senior thesis above."
+      ]
+    },
+    {
+      id: "ai-os",
+      name: "AI operating system",
+      sub: "Obsidian, Claude Code, Codex",
+      status: "In use",
+      badge: true,
+      cluster: "personal",
+      icon: "agent",
+      x: 28, y: 16, mx: 0, my: 35, mw: 48,
+      stack: ["Obsidian", "Claude Code", "Codex", "Python", "launchd"],
+      links: [],
+      screenshots: [{ caption: "Command Center" }, { caption: "Skills and automations" }],
+      body: [
+        "I run my work through a personal AI operating system: an Obsidian vault, Claude Code and Codex, a command library of skills, and scheduled launchd jobs.",
+        "A local Command Center dashboard sits on top of that system and tracks tasks, automations, and skills in one place. It reads and writes a single markdown note, so I can edit in the dashboard or in Obsidian and they stay in sync.",
+        "The skills library covers recurring work — meeting notes, voice dictation, outreach drafts, and similar routines — and I can add or drop a skill without changing the rest of the system."
+      ]
+    },
+    {
+      id: "command-center",
+      name: "Command Center",
+      sub: "A to-do list that does the work",
+      status: "Built",
+      badge: true,
+      cluster: "personal",
+      icon: "agent",
+      x: 28, y: 30, mx: 0, my: 35, mw: 48,
+      stack: ["Python", "JavaScript", "Claude", "Tailscale", "ffmpeg"],
+      links: [],
+      screenshots: [
+        { video: "shots/command-center-demo.mp4", caption: "Command Center walkthrough" }
+      ],
+      body: [
+        "A local dashboard where I press “Do it” on a to-do and a background Claude run does the digital part of it: research, drafts, scripts, checklists. Each run reports back with a short summary, and I can send feedback for a redo or mark it done.",
+        "A dispatcher ranks my tasks by a visible score (due date, who is waiting, money, effort) and proposes up to four to start. The runs are limited on purpose: at most two at once, no sending or deleting, and they ask me a question instead of guessing when a task is missing context.",
+        "A Python server runs it on my Mac and serves it to my phone over Tailscale only, never the open network."
+      ]
+    },
+    {
+      id: "music",
+      name: "Music Dashboard",
+      sub: "Last.fm + Apple Music",
+      status: "Built",
+      badge: true,
+      cluster: "personal",
+      icon: "music",
+      x: 28, y: 44, mx: 52, my: 35, mw: 48,
+      stack: ["Python", "HTML", "JavaScript", "Vercel"],
+      links: [],
+      screenshots: [
+        { video: "shots/music-dashboard-demo.mp4", caption: "Music Dashboard walkthrough" }
+      ],
+      body: [
+        "A listening dashboard I built from Last.fm scrobbles and a full Apple Music history export — artists, genres, library stats, and year-by-year listening.",
+        "It also covers playlists, library versus history (saved-never-played and played-never-saved), skip rate, where I listen, and an albums view for full listens and forgotten records.",
+        "A hosted Apple-only version runs on Vercel behind private links, so a fresh export updates the same page. My own dashboard stays local."
+      ]
+    },
+    {
+      id: "personal-finance",
+      name: "Finance dashboard",
+      sub: "My own money tracker",
+      status: "Built",
+      badge: true,
+      cluster: "personal",
+      icon: "chart",
+      x: 28, y: 58, mx: 0, my: 35, mw: 48,
+      stack: ["Python", "JavaScript", "HTML", "IMAP"],
+      links: [],
+      screenshots: [
+        { video: "shots/finance-demo.mp4", caption: "Finance dashboard walkthrough" }
+      ],
+      body: [
+        "A local dashboard I built to track my own spending against a weekly cap. It reads bank alert emails as they arrive, so a purchase shows up within minutes, and it also imports card statements.",
+        "A monthly review turns the statements into a picture of spending, saving, and what is coming next. It runs only on my computer, and I have also made a data-free copy of it that someone else can set up on their own accounts.",
+        "No real figures are shown on this page. The account data stays private."
+      ]
+    },
+    {
+      id: "friend-web",
+      name: "Friend Web",
+      sub: "My network as a map",
+      status: "Built",
+      badge: true,
+      cluster: "personal",
+      icon: "layers",
+      x: 28, y: 72, mx: 52, my: 35, mw: 48,
+      stack: ["Python", "JavaScript", "Markdown", "launchd"],
+      links: [],
+      screenshots: [
+        { video: "shots/friend-web-demo.mp4", caption: "Friend Web walkthrough" }
+      ],
+      body: [
+        "An interactive map of the people I know. A Python script builds it from one note per person, so the page rebuilds itself every day and I never edit the map by hand.",
+        "People are grouped by where I met them, and the lines between them show who knows whom. I can ask “Who can introduce me?” and it finds the shortest path to someone I want to reach, and a reach-out view shows who I have not talked to in a while.",
+        "Each person is tagged with what they are good at, so I can search for someone who can help with a specific thing."
+      ]
+    },
+    {
+      id: "staatus-hq",
+      name: "STAATUS HQ",
+      sub: "Shared operations dashboard",
+      status: "Live · mid-revamp",
+      badge: true,
+      cluster: "brand",
+      icon: "layout",
+      x: 53, y: 22, mx: 0, my: 57.5, mw: 48,
+      stack: ["HTML", "CSS", "JavaScript", "Claude artifact"],
+      links: [],
+      screenshots: [
+        { video: "shots/staatus-hq-demo.mp4", caption: "STAATUS HQ walkthrough" }
+      ],
+      sections: [
+        { title: "Overview", tldr: "The first screen: what needs a decision and what is coming up.", body: ["Opens on a short list of decisions waiting on the founders, then what is coming up, then quick links to the finance, design, and analytics dashboards. I left out goals and number rows on purpose, so the page shows only what is useful the moment it opens.", "Right now the decisions and upcoming items are typed examples. The plan is to fill them from the project calendar instead."] },
+        { title: "Collections", tldr: "One card per clothing collection, with its products.", body: ["Each collection gets a card; opening it shows its products, drop date, and pieces sold. Future collections go in the same place. It runs on a shared database so both founders see the same data.", "I skipped status stages and countdowns. Samples and mood boards live in the design dashboard, and money lives only in the finance dashboard, so no fact is kept in two places."] },
+        { title: "Production", tldr: "Orders in flight, past orders, packaging, and suppliers.", body: ["Orders with the print supplier are read from the confirmation, shipped, and delivered emails in Gmail, so I do not type them in. Past orders show cost, contents, and delivery date. A packaging checklist and a list of future suppliers sit beside them.", "Low-stock alerts are meant to read from the inventory spreadsheet, which is still being connected."] },
+        { title: "Content", tldr: "Plan, ideas, posted feed, analytics, and the athletics line, in five views.", body: ["Plan is a month calendar with shoot days and post days. Clicking a date suggests which ideas should go up. Ideas shows every idea from my notes as a draggable web linked by theme, or as a filterable list. Posted is the Instagram feed as cover images, three to a row.", "A recommender picks themes by how long since each was last used, and it works against a real capacity of 4 to 5 hours of filming and 2 to 3 posts a week. Instagram blocks embeds inside artifacts, so cover images are fetched ahead of time and built into the page. Live Instagram numbers are waiting on API access."] },
+        { title: "Events", tldr: "Upcoming events, past events, and open decisions.", body: ["Each past event keeps who came, how it went, and a written reflection, so lessons carry into the next one. All possible future events live in the same list.", "It is typed by hand for now. The reflections are meant to come from the notes I write after each event."] },
+        { title: "Outreach", tldr: "People and businesses to reach, plus the nightly agents’ drafts.", body: ["One list of people and local businesses to partner with for events, creators, and other brands. The goal is to also show the nightly outreach agents’ drafts and replies here, with approve and send buttons.", "The list works today. The send and approve hooks are built but not yet tested live."] },
+        { title: "Community", tldr: "Who has worn, modeled, or collaborated on STAATUS.", body: ["Tracks collaborators, models, and who is owed a piece. Follower counts and the email list are planned once access to Instagram and the store data is set up.", "This page is typed by hand for now."] },
+        { title: "Legal & admin", tldr: "What is left on the LLC and trademark, plus deadlines.", body: ["A checklist for the company filing and trademark steps, renewal and subscription deadlines, and future releases. It is the place a deadline cannot get lost.", "Typed by hand for now."] },
+        { title: "Team", tldr: "Who owns what, and each founder’s task board.", body: ["Roles for each of the two founders and a task board per person. Tasks moved into a project-timeline database in Notion, so the plan is for this tab to read from it. Also planned: a weekly rhythm, the latest Sunday meeting agenda, and a place that suggests an owner for unassigned work."] },
+        { title: "Problem List (in revamp)", tldr: "A board of what is blocking the brand, sorted by area.", body: ["A planned tab that opens on active problems and top priorities, split into Products & Supply, Content, and Operations with open counts. Problems sit on a draggable board with columns for Open, Working on it, Stuck, and Fixed.", "Each card records what is stopping us, the possible fixes, and an Add to calendar button."] },
+        { title: "Projects (in revamp)", tldr: "Drill down from project to sub-project to task.", body: ["A planned tab with breadcrumbs and progress bars, reading from the Notion calendar. Each collection is its own project, and events and collaborations are side projects."] },
+        { title: "Calendar (in revamp)", tldr: "Color-coded day tags, with Notion as the source of truth.", body: ["A planned simplified calendar fed by the other tabs. It would send event-day prep texts and enforce hard deadlines per event type, such as a mood board three days before a shoot."] },
+        { title: "Side panel (in revamp)", tldr: "A collapsible navigation panel.", body: ["The tabs sit in a side panel you can collapse, hide, or drag to resize."] },
+        { title: "Separate dashboards", tldr: "Finance, design and competitors, and analytics are linked, not merged.", body: ["Finance reads from a shared money spreadsheet. Design and competitors holds samples, mood boards, competitor tracking, and a list of website fixes. Analytics is for Instagram, store, and email numbers. Keeping them separate keeps HQ light."] }
+      ],
+      body: [
+        "STAATUS HQ is a shared web dashboard I built as a Claude artifact so a small team can run collections, production, content, events, and outreach from one place.",
+        "It is live and mid-revamp. The dashboard is software I built for my brand — a single home for the work, not a set of scattered notes.",
+        "It links out to separate finance and design-and-competitors dashboards, rather than putting every view in one page."
+      ]
+    },
+    {
+      id: "outreach",
+      name: "Outreach agents",
+      sub: "Nightly venue research and drafts",
+      status: "Built",
+      badge: true,
+      cluster: "brand",
+      icon: "workflow",
+      x: 53, y: 38, mx: 0, my: 57.5, mw: 48,
+      stack: ["Claude", "Scheduled cloud agents", "Gmail", "Git"],
+      links: [],
+      screenshots: [{ caption: "Nightly batch" }],
+      body: [
+        "Every night a scheduled cloud agent finds new local businesses that could host a STAATUS event, checks a real fact and a public email for each, and leaves a personalized pitch as a Gmail draft. A morning agent flags replies and drafts one follow-up after five days.",
+        "The agents only draft; I read and send every email myself. Volume is a setting I control in a markdown note, and it ramps up slowly, starting at 15 a night, so a cold account does not get burned.",
+        "Each batch is logged to its own git branch, and the next run checks those logs and Gmail so no business gets pitched twice."
+      ]
+    },
+    {
+      id: "voice-engine",
+      name: "Brand voice engine",
+      sub: "Copy drafts from real examples",
+      status: "Rebuilt",
+      badge: false,
+      cluster: "brand",
+      icon: "doc",
+      x: 53, y: 54, mx: 18, my: 59, mw: 64,
+      stack: ["Claude", "Markdown", "launchd"],
+      links: [],
+      screenshots: [],
+      body: [
+        "In August I built a daily job that drafted one piece of STAATUS copy across four formats: magazine, email, website and social. Of the first 19 drafts, only three ever got feedback, so I stopped the job.",
+        "The problem was that reacting to invented drafts only teaches abstract rules. I rebuilt it around a library of real published examples for each format, and drafting is limited to patterns those examples actually show. If a format has too few examples, it says so instead of inventing.",
+        "It drafts only. I edit and post everything myself, because the brand is built on the human act."
+      ]
+    },
+    {
+      id: "finance",
+      name: "Finance",
+      sub: "Dashboard, linked from HQ",
+      status: "Live",
+      badge: true,
+      cluster: "brand",
+      icon: "chart",
+      x: 53, y: 70, mx: 52, my: 57.5, mw: 48,
+      stack: ["HTML", "CSS", "JavaScript", "Claude artifact"],
+      links: [],
+      screenshots: [{ caption: "Finance overview" }],
+      body: [
+        "A standalone finance dashboard, linked from HQ, built to keep money in one place.",
+        "It is live as its own artifact. The intended source of truth is a numbers spreadsheet; the dashboard is not yet wired to that sheet."
+      ]
+    },
+    {
+      id: "design",
+      name: "Design & competitors",
+      sub: "Samples, boards, tracking",
+      status: "Live",
+      badge: true,
+      cluster: "brand",
+      icon: "layers",
+      x: 53, y: 86, mx: 18, my: 67, mw: 64,
+      stack: ["HTML", "CSS", "JavaScript", "Claude artifact"],
+      links: [],
+      screenshots: [{ caption: "Samples and boards" }, { caption: "Competitor tracking" }],
+      body: [
+        "A companion dashboard for sample reviews, mood boards, competitor tracking, and a list of website fixes.",
+        "It is live as its own artifact and sits alongside the competitor-dashboard work from my senior thesis.",
+        "The website-fixes list tracks concrete UI work — things like the search bar, a home video, and collection pages — in one place instead of a loose document."
+      ]
+    },
+    {
+      id: "simplifyai",
+      name: "simplifyAi",
+      sub: "With Conrad Kadel",
+      status: "Active",
+      badge: true,
+      tone: "tone-fill",
+      cluster: "agency",
+      icon: "workflow",
+      x: 77, y: 26, mx: 0, my: 85.5, mw: 48,
+      stack: [],
+      links: [
+        { label: "Visit simplifyAi", href: "https://simplifyai.solutions" }, { label: "Community workflow by Pixcels Themes · Log failures to Slack and Google Sheets", href: "https://n8n.io/workflows/13789-log-workflow-errors-to-slack-and-google-sheets/" },
+        { label: "Endicott news: The Internship That Launched a Startup", href: "https://www.endicott.edu/news-events/news/news-articles/2026/02/the-internship-that-launched-a-startup" },
+        { label: "Soundings: Moving Thoughtfully into the Age of AI", href: "https://www.endicott.edu/soundings/articles/spring-2026/academics/moving-thoughtfully-into-the-age-of-ai" }
+      ],
+      screenshots: [{ src: "shots/customer-dashboard.png", caption: "Customers can check daily runs, success rate and time saved per execution." }],
+      body: [
+        "I cofounded simplifyAi with Conrad Kadel in May 2025. We build n8n workflow automations for small businesses, a client-facing dashboard where each client can see their automations, and workshops that teach those businesses how to use AI.",
+        "The work starts with mapping how a business already gets things done, finding what is slowing them down, and scoping what to automate.",
+        "Endicott College featured the company in February 2026 in “The Internship That Launched a Startup,” which covers how Conrad and I ran simplifyAi as our senior internship. The college’s Spring 2026 Soundings magazine cited us again in “Moving Thoughtfully into the Age of AI.” Both are linked above.",
+        "In April we took 2nd place at Spark Tank, the college’s startup pitch competition."
+      ]
+    },
+    {
+      id: "acord",
+      name: "Voice-to-ACORD",
+      sub: "Insurance intake prototype",
+      status: "Prototype",
+      badge: false,
+      cluster: "agency",
+      icon: "doc",
+      x: 77, y: 48, mx: 18, my: 94, mw: 64,
+      stack: ["Python", "HTML", "JavaScript"],
+      links: [],
+      screenshots: [{ src: "shots/voice-intake.png", caption: "The first step of the homeowners intake, before the conversation and privacy review." }],
+      body: [
+        "A prototype that takes a recorded or pasted client interview and returns a filled ACORD homeowners or auto application, plus a clear list of unanswered questions.",
+        "Version 2, from November 2026, is a local five-step UI that keeps client identity on the machine instead of sending it to a model.",
+        "I built it as a first proof that one painful intake task could be finished end to end before asking an agency to pilot it. The demo uses fake clients. A sample fillable ACORD PDF is still needed to complete the form-mapping step."
+      ]
+    },
+    {
+      id: "sparktank",
+      name: "Spark Tank",
+      sub: "2nd place, $3,000",
+      status: "Completed",
+      badge: true,
+      cluster: "agency",
+      icon: "trophy",
+      x: 77, y: 70, mx: 52, my: 85.5, mw: 48,
+      stack: ["Pitch", "n8n", "Client dashboard"],
+      links: [{ label: "Endicott news", href: "https://www.endicott.edu/news-events/news/news-articles/2026/04/blazing-their-own-trail" }],
+      screenshots: [{ caption: "Pitch" }],
+      body: [
+        "simplifyAi took 2nd place and $3,000 at Spark Tank, Endicott College’s startup pitch competition, on April 15, 2026.",
+        "I presented how we automate the work underneath a company’s existing tools, and how clients track those workflows on a dashboard.",
+        "Endicott wrote about the event the next day."
+      ]
+    }
+  ];
+
+  const LINKS = [
+    { from: "hub-school", to: "sscd", label: "thesis" },
+    { from: "sscd", to: "csc302", label: "earlier" },
+    { from: "csc302", to: "school-more", label: "more" },
+    { from: "hub-personal", to: "ai-os", label: "system" },
+    { from: "hub-personal", to: "command-center", label: "tasks" },
+    { from: "hub-personal", to: "music", label: "listening" },
+    { from: "hub-personal", to: "personal-finance", label: "money" },
+    { from: "hub-personal", to: "friend-web", label: "people" },
+    { from: "hub-brand", to: "staatus-hq", label: "ops" },
+    { from: "hub-brand", to: "outreach", label: "agents" },
+    { from: "hub-brand", to: "voice-engine", label: "copy" },
+    { from: "hub-brand", to: "finance", label: "money" },
+    { from: "hub-brand", to: "design", label: "samples" },
+    { from: "hub-agency", to: "simplifyai", label: "studio" },
+    { from: "hub-agency", to: "acord", label: "prototype", along: 0.78 },
+    { from: "hub-agency", to: "sparktank", label: "2nd place" }
+  ];
+
+  const REPOS = [
+    {
+      name: "teoberbic/teoberbic.senior.capstone",
+      href: "https://github.com/teoberbic/teoberbic.senior.capstone",
+      private: false,
+      blurb: "SSCD, my computer science senior thesis: React and Vite frontend, Express API, MongoDB, scheduled scraping."
+    },
+    {
+      name: "teoberbic/csc302fa24-berbic-project",
+      href: "https://github.com/teoberbic/csc302fa24-berbic-project",
+      private: false,
+      blurb: "A PHP, AJAX and SQLite web app for managing a brand's ideas and to-dos, with a calendar view."
+    },
+    {
+      name: "tberbs443/vault-mirror",
+      href: "https://github.com/tberbs443/vault-mirror",
+      private: true,
+      blurb: "A private, text-only mirror of my vault, used so cloud agents can work against a copy of my notes."
+    },
+    {
+      name: "tberbs443/music-dashboard-hosted",
+      href: "https://github.com/tberbs443/music-dashboard-hosted",
+      private: true,
+      blurb: "Private repo for the hosted Apple Music dashboards that run on Vercel behind unguessable links."
+    }
+  ];
+
+  const SKILL_GROUPS = [
+    {
+      title: "AI agents & automation",
+      text: "The personal operating system and simplifyAi work share the same idea: agents and workflows that actually run, not just demos.",
+      chips: ["Claude Code", "Codex", "n8n", "Obsidian", "launchd", "Skills / command library"]
+    },
+    {
+      title: "Web",
+      text: "Full-stack thesis work plus a set of live HTML dashboards published as Claude artifacts and a Vercel-hosted listening app.",
+      chips: ["React", "Vite", "Express", "HTML", "CSS", "JavaScript", "Vercel"]
+    },
+    {
+      title: "Data",
+      text: "The thesis dashboard stores and queries competitor data, and pulls in new product information with a scraper.",
+      chips: ["MongoDB", "Apify", "Python"]
+    },
+    {
+      title: "Product & business",
+      text: "Client discovery for automate-able work, workshops for small businesses, and a judged startup pitch.",
+      chips: ["Process design", "Workshops", "Pitching", "Sales conversations"]
+    }
+  ];
+
+  const ICONS = {
+    agent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.5-3 4-4.5 7-4.5S17.5 16 19 19"/><path d="M19 8h2M3 8h2M12 3V1"/></svg>',
+    workflow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/><path d="M10 6.5h3.5A2.5 2.5 0 0 1 16 9v5"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 5h8v4a4 4 0 0 1-8 0V5z"/><path d="M8 7H5a2 2 0 0 0 2 3M16 7h3a2 2 0 0 1-2 3"/><path d="M12 13v3M9 20h6M10 20c0-1.5.8-2 2-2s2 .5 2 2"/></svg>',
+    layout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5M4 19h16"/><path d="M8 16V10M12 16V7M16 16v-5"/></svg>',
+    layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/></svg>',
+    music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V6l12-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="19" cy="16" r="2.5"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    db: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
+    school: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12v4.5c2 1.5 8 1.5 10 0V12"/></svg>'
+  };
+  const CHECK = '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.4"/><path d="M6.2 10.3l2.4 2.4 5.2-5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const graph = document.getElementById("graph");
+  const wiresSvg = document.getElementById("wires");
+  const views = {
+    home: document.getElementById("view-home"),
+    project: document.getElementById("view-project"),
+    skills: document.getElementById("view-skills"),
+    github: document.getElementById("view-github"),
+    resume: document.getElementById("view-resume")
+  };
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const params = new URLSearchParams(location.search);
+  const forceStill = params.has("shot") || reduceMotion;
+  if (forceStill) document.documentElement.classList.add("no-enter-anim");
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+  function isDesktop() { return window.matchMedia("(min-width: 800px)").matches; }
+  function byId(id) { return PROJECTS.find((p) => p.id === id); }
+  function allNodes() { return HUBS.map((h) => ({ ...h, kind: "hub" })).concat(PROJECTS.map((p) => ({ ...p, kind: p.placeholder ? "placeholder" : "project" }))); }
+
+  function posFor(node) {
+    if (isDesktop()) return { x: node.x, y: node.y, w: null };
+    return { x: node.mx, y: node.my, w: node.mw };
+  }
+
+  function setupSvg() {
+    wiresSvg.innerHTML =
+      "<defs>" +
+        '<linearGradient id="wireGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#8cffb0"/>' +
+          '<stop offset="100%" stop-color="#d8ffe6"/>' +
+        "</linearGradient>" +
+        '<filter id="wireGlow" x="-40%" y="-40%" width="180%" height="180%">' +
+          '<feGaussianBlur stdDeviation="2.2" result="b"/>' +
+          '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+        "</filter>" +
+      "</defs>" +
+      '<g id="wire-paths"></g><g id="wire-labels"></g>';
+  }
+
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  const expanded = new Set();
+
+  function toggleHub(key) {
+    if (expanded.has(key)) expanded.delete(key);
+    else expanded.add(key);
+    syncHubs(key);
+  }
+
+  function syncHubs(changed) {
+    document.querySelectorAll("[data-hub]").forEach((button) => {
+      const open = expanded.has(button.dataset.hub);
+      button.setAttribute("aria-expanded", String(open));
+      button.querySelector(".toggle-sign").textContent = open ? "−" : "+";
+    });
+    document.querySelectorAll("[data-branch]").forEach((branch) => {
+      const open = expanded.has(branch.dataset.branch);
+      branch.hidden = !open;
+      if (open && changed === branch.dataset.branch && !forceStill) {
+        branch.animate([{ opacity: 0, translate: "0 -12px" }, { opacity: 1, translate: "0 0" }],
+          { duration: 320, easing: "ease-out" });
+      }
+    });
+    drawMobileWires(changed);
+    if (isDesktop()) drawWires(changed);
+  }
+
+  function renderMobileList() {
+    const ml = document.getElementById("mlist");
+    ml.innerHTML = HUBS.map((h) => {
+      const key = h.id.replace("hub-", "");
+      const cards = PROJECTS.filter((p) => p.cluster === key).map((p) =>
+        '<button type="button" class="m-card' + (p.placeholder ? " ph" : "") + '" data-id="' + p.id + '"' + (p.placeholder ? " disabled" : "") + ">" +
+          '<span class="m-port" aria-hidden="true"></span>' +
+          '<span class="icon" aria-hidden="true">' + (ICONS[p.icon] || "") + "</span>" +
+          '<span class="node-copy"><span class="node-title">' + escapeHtml(p.name) + "</span>" +
+          '<span class="node-sub">' + escapeHtml(p.sub || "") + "</span></span>" +
+          (p.badge ? '<span class="m-tick" aria-hidden="true">' + CHECK + "</span>" : "") +
+          (p.placeholder ? "" : '<span class="chev" aria-hidden="true">›</span>') +
+        "</button>").join("");
+      return '<section class="m-group"><div class="m-tree">' +
+        '<svg class="m-wires" aria-hidden="true"></svg>' +
+        '<button type="button" class="m-hub" data-hub="' + key + '"><span class="icon" aria-hidden="true">' + (ICONS[h.icon] || "") + "</span>" +
+          '<span class="node-copy"><span class="node-title">' + escapeHtml(h.name) + "</span>" +
+          '<span class="node-sub">' + escapeHtml(h.sub || "") + "</span></span>" +
+          '<span class="toggle-sign" aria-hidden="true">+</span></button>' +
+        '<div class="m-kids" data-branch="' + key + '">' + cards + "</div></div></section>";
+    }).join("");
+    ml.querySelectorAll(".m-card:not(.ph)").forEach((b) =>
+      b.addEventListener("click", () => { location.hash = "#/project/" + b.dataset.id; }));
+    ml.querySelectorAll("[data-hub]").forEach((b) => b.onclick = () => toggleHub(b.dataset.hub));
+  }
+
+  function drawMobileWires(changed) {
+    document.querySelectorAll("#mlist .m-tree").forEach((tree) => {
+      const svg = tree.querySelector(".m-wires");
+      const t = tree.getBoundingClientRect();
+      if (t.width < 10) return;
+      svg.setAttribute("width", t.width);
+      svg.setAttribute("height", t.height);
+      svg.innerHTML = "";
+      if (tree.querySelector(".m-kids").hidden) return;
+      const hub = tree.querySelector(".m-hub").getBoundingClientRect();
+      const x0 = 26, y0 = hub.bottom - t.top;
+      tree.querySelectorAll(".m-card").forEach((card, i) => {
+        const c = card.getBoundingClientRect();
+        const ky = c.top - t.top + c.height / 2;
+        const kx = c.left - t.left;
+        const path = document.createElementNS(SVGNS, "path");
+        path.setAttribute("d", "M " + x0 + " " + y0 + " V " + (ky - 14) + " Q " + x0 + " " + ky + " " + (x0 + 14) + " " + ky + " H " + kx);
+        path.setAttribute("class", "m-wire");
+        svg.appendChild(path);
+        if (tree.querySelector("[data-hub]").dataset.hub === changed && !params.has("shot")) {
+          traceWire(path, i * 75);
+        }
+      });
+    });
+  }
+
+  function renderGraph() {
+    renderMobileList();
+    if (!isDesktop()) { syncHubs(); return; }
+    graph.querySelectorAll(".node").forEach((n) => n.remove());
+    allNodes().forEach((n, i) => {
+      const pos = posFor(n);
+      const el = document.createElement(n.kind === "placeholder" ? "div" : "button");
+      if (n.kind === "project") el.type = "button";
+      el.className = "node" +
+        (n.kind === "hub" ? " is-hub" : "") +
+        (n.kind === "placeholder" ? " is-placeholder" : "") +
+        (n.kind === "project" ? " is-btn" : "") +
+        (n.tone ? " " + n.tone : "");
+      el.id = "node-" + n.id;
+      el.dataset.id = n.id;
+      el.style.left = pos.x + "%";
+      el.style.top = pos.y + "%";
+      if (pos.w) el.style.width = pos.w + "%";
+      el.style.transitionDelay = forceStill ? "0s" : (i * 0.05 + 0.04) + "s";
+      if (n.kind === "project") el.setAttribute("aria-label", n.name + " — open project");
+      const isSource = LINKS.some((l) => l.from === n.id);
+      el.innerHTML =
+        (n.badge ? '<span class="badge" aria-hidden="true">' + CHECK + "</span>" : "") +
+        '<span class="port port-in" data-port="in" aria-hidden="true"></span>' +
+        (isSource ? '<span class="port port-plus port-out" data-port="out" aria-hidden="true"><span class="toggle-sign">+</span></span>' : "") +
+        '<div class="node-top"><span class="icon" aria-hidden="true">' + (ICONS[n.icon] || "") + "</span>" +
+        '<span class="node-copy"><span class="node-title">' + escapeHtml(n.name) + "</span>" +
+        (n.sub ? '<span class="node-sub">' + escapeHtml(n.sub) + "</span>" : "") + "</span></div>";
+      if (n.kind === "project") {
+        el.addEventListener("click", () => { location.hash = "#/project/" + n.id; });
+        el.addEventListener("mouseenter", () => highlightLinks(n.id, true));
+        el.addEventListener("mouseleave", () => highlightLinks(n.id, false));
+      }
+      if (n.kind === "hub") {
+        el.dataset.hub = n.id.slice(4);
+        el.onclick = () => toggleHub(el.dataset.hub);
+      } else {
+        el.dataset.branch = n.cluster;
+      }
+      graph.appendChild(el);
+    });
+    syncHubs();
+  }
+
+  function portCenter(el, side) {
+    const port = el.querySelector(side === "out" ? '[data-port="out"]' : '[data-port="in"]');
+    const g = graph.getBoundingClientRect();
+    const r = (port || el).getBoundingClientRect();
+    return { x: r.left + r.width / 2 - g.left, y: r.top + r.height / 2 - g.top };
+  }
+
+  function bezier(a, b, sway) {
+    const dx = Math.abs(b.x - a.x);
+    const dy = Math.abs(b.y - a.y);
+    const cy = Math.max(28, Math.min(110, dy * 0.45 + 16));
+    const cx = Math.max(28, Math.min(120, dx * 0.5 + 16));
+    const s = sway || 14;
+    let c1, c2;
+    if (b.y >= a.y && dy >= dx * 0.35) {
+      c1 = { x: a.x + s, y: a.y + cy };
+      c2 = { x: b.x + s, y: b.y - cy };
+    } else if (b.x >= a.x) {
+      c1 = { x: a.x + cx, y: a.y };
+      c2 = { x: b.x - cx, y: b.y };
+    } else {
+      c1 = { x: a.x - cx, y: a.y };
+      c2 = { x: b.x + cx, y: b.y };
+    }
+    return "M " + a.x.toFixed(1) + " " + a.y.toFixed(1) +
+      " C " + c1.x.toFixed(1) + " " + c1.y.toFixed(1) + ", " +
+      c2.x.toFixed(1) + " " + c2.y.toFixed(1) + ", " +
+      b.x.toFixed(1) + " " + b.y.toFixed(1);
+  }
+
+  function traceWire(path, delay) {
+    const length = path.getTotalLength();
+    const pulse = path.cloneNode(false);
+    pulse.removeAttribute("class");
+    pulse.setAttribute("fill", "none");
+    pulse.setAttribute("stroke", "#b5ff69");
+    pulse.setAttribute("stroke-width", "4");
+    pulse.setAttribute("stroke-linecap", "round");
+    pulse.setAttribute("stroke-dasharray", "28 " + (length + 28));
+    pulse.setAttribute("stroke-dashoffset", "28");
+    pulse.style.filter = "drop-shadow(0 0 6px #78ff36)";
+    const animation = document.createElementNS(SVGNS, "animate");
+    animation.setAttribute("attributeName", "stroke-dashoffset");
+    animation.setAttribute("from", "28");
+    animation.setAttribute("to", String(-length));
+    animation.setAttribute("dur", "1.15s");
+    animation.setAttribute("begin", "indefinite");
+    pulse.appendChild(animation);
+    path.after(pulse);
+    window.setTimeout(() => {
+      if (!pulse.isConnected) return;
+      animation.beginElement();
+      window.setTimeout(() => pulse.remove(), 1150);
+    }, delay);
+  }
+
+  function drawWires(changed) {
+    const pathsG = document.getElementById("wire-paths");
+    const labelsG = document.getElementById("wire-labels");
+    if (!pathsG) return;
+    const g = graph.getBoundingClientRect();
+    if (g.width < 10 || g.height < 10) return;
+    wiresSvg.setAttribute("viewBox", "0 0 " + g.width + " " + g.height);
+    wiresSvg.setAttribute("width", String(g.width));
+    wiresSvg.setAttribute("height", String(g.height));
+    pathsG.innerHTML = "";
+    labelsG.innerHTML = "";
+    LINKS.forEach((link, i) => {
+      const fromEl = document.getElementById("node-" + link.from);
+      const toEl = document.getElementById("node-" + link.to);
+      if (!fromEl || !toEl || fromEl.hidden || toEl.hidden) return;
+      const a = portCenter(fromEl, "out");
+      const b = portCenter(toEl, "in");
+      const sibs = LINKS.filter((l) => l.from === link.from);
+      const swayMid = (sibs.length - 1) / 2;
+      const sway = sibs.length > 1 ? (sibs.indexOf(link) - swayMid) * 36 : 0;
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", bezier(a, b, sway));
+      path.setAttribute("class", "wire");
+      path.dataset.from = link.from;
+      path.dataset.to = link.to;
+      pathsG.appendChild(path);
+      const len = path.getTotalLength();
+      const along = (link.along != null) ? link.along : 0.5;
+      const mid = (link.along != null) ? path.getPointAtLength(len * along) : path.getPointAtLength(Math.max(0, len - 34));
+      const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      text.setAttribute("class", "wire-label");
+      text.setAttribute("x", mid.x);
+      text.setAttribute("y", mid.y);
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "middle");
+      text.textContent = link.label;
+      const tlen = Math.max(36, link.label.length * 6.2 + 14);
+      const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      bg.setAttribute("class", "wire-label-bg");
+      bg.setAttribute("x", mid.x - tlen / 2);
+      bg.setAttribute("y", mid.y - 8);
+      bg.setAttribute("width", tlen);
+      bg.setAttribute("height", 16);
+      bg.setAttribute("rx", 8);
+      labelsG.appendChild(bg);
+      labelsG.appendChild(text);
+      if (toEl.dataset.branch === changed && !params.has("shot")) {
+        traceWire(path, Array.from(graph.querySelectorAll("[data-branch]:not([hidden])"))
+          .filter((node) => node.dataset.branch === changed).indexOf(toEl) * 75);
+      }
+    });
+  }
+
+  function highlightLinks(id, on) {
+    document.querySelectorAll(".wire").forEach((w) => {
+      w.classList.toggle("is-hot", on && (w.dataset.from === id || w.dataset.to === id));
+    });
+  }
+
+  function revealNodes() {
+    if (!isDesktop()) return;
+    const nodes = graph.querySelectorAll(".node");
+    if (forceStill || reduceMotion) {
+      nodes.forEach((n) => n.classList.add("in"));
+      drawWires();
+      return;
+    }
+    nodes.forEach((n) => n.classList.add("in"));
+    window.requestAnimationFrame(() => drawWires());
+  }
+
+  function parseRoute() {
+    const raw = (location.hash || "#/").replace(/^#/, "");
+    const parts = raw.split("/").filter(Boolean);
+    if (parts[0] === "project" && parts[1]) return { name: "project", id: parts[1] };
+    if (parts[0] === "skills") return { name: "skills" };
+    if (parts[0] === "github") return { name: "github" };
+    if (parts[0] === "resume") return { name: "resume" };
+    return { name: "home" };
+  }
+
+  function setNav(name) {
+    document.querySelectorAll("nav [data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === name);
+    });
+  }
+
+  function showView(name, instant) {
+    Object.keys(views).forEach((key) => {
+      const el = views[key];
+      const on = key === name;
+      el.classList.toggle("active", on);
+      el.classList.remove("enter");
+      if (on && !instant && !reduceMotion && !forceStill) {
+        void el.offsetWidth;
+        el.classList.add("enter");
+      }
+    });
+    document.body.classList.toggle("is-home", name === "home");
+    setNav(name === "project" ? "home" : name);
+    if (name === "home") {
+      window.requestAnimationFrame(() => {
+        renderGraph();
+        revealNodes();
+      });
+    }
+    if (!(forceStill && params.has("shot"))) window.scrollTo(0, 0);
+  }
+
+  function renderProject(id) {
+    const p = byId(id);
+    const root = views.project;
+    if (!p || p.placeholder) {
+      root.innerHTML = '<div class="page"><a class="back-btn" href="#/">Back to projects</a><p class="prose">That project is not on the list yet.</p></div>';
+      return;
+    }
+    const shots = (p.screenshots || []).map((s) => {
+      if (s.video) {
+        return '<figure class="shot"><video controls playsinline preload="metadata" src="' + escapeHtml(s.video) + '"' +
+          (s.poster ? ' poster="' + escapeHtml(s.poster) + '"' : "") + ' style="width:100%;display:block;border-radius:10px"></video>' +
+          (s.caption ? '<figcaption class="cap">' + escapeHtml(s.caption) + "</figcaption>" : "") + "</figure>";
+      }
+      if (s.src) {
+        return '<figure class="shot"><img src="' + escapeHtml(s.src) + '" alt="' + escapeHtml(s.caption || p.name) + '"/>' +
+          (s.caption ? '<figcaption class="cap">' + escapeHtml(s.caption) + "</figcaption>" : "") + "</figure>";
+      }
+      return "";
+    }).join("");
+    const repoCards = (p.repos || []).map((r) =>
+      '<article class="card"><h2>' + escapeHtml(r.name) + "</h2><p>" + escapeHtml(r.text) + "</p>" +
+      '<div class="page-links"><a class="btn" href="' + escapeHtml(r.href) + '" target="_blank" rel="noopener noreferrer">Code</a>' +
+      (r.live ? '<a class="btn btn-solid" href="' + escapeHtml(r.live) + '" target="_blank" rel="noopener noreferrer">Live site</a>' : "") +
+      "</div></article>"
+    ).join("");
+    const links = (p.links || []).map((l) =>
+      '<a class="btn" href="' + escapeHtml(l.href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a>"
+    ).join("");
+    root.innerHTML =
+      '<article class="page">' +
+        '<a class="back-btn" href="#/">← Projects</a>' +
+        '<p class="kicker">Project</p>' +
+        "<h1>" + escapeHtml(p.name) + "</h1>" +
+        (p.sub ? '<p class="lede">' + escapeHtml(p.sub) + "</p>" : "") +
+        (p.status ? '<div class="status-pill">' + escapeHtml(p.status) + "</div>" : "") +
+        '<div class="prose">' + p.body.map((para) => "<p>" + escapeHtml(para) + "</p>").join("") + "</div>" +
+        (p.sections ? '<div class="sections">' + p.sections.map((x) =>
+          '<section class="card sec"><h2>' + escapeHtml(x.title) + '</h2><p class="tldr"><strong>TLDR</strong> ' + escapeHtml(x.tldr) + "</p>" +
+          x.body.map((b) => "<p>" + escapeHtml(b) + "</p>").join("") + "</section>").join("") + "</div>" : "") +
+        '<div class="chips">' + p.stack.map((s) => '<span class="chip">' + escapeHtml(s) + "</span>").join("") + "</div>" +
+        (links ? '<div class="page-links">' + links + "</div>" : "") +
+        (repoCards ? '<div class="repo-grid">' + repoCards + "</div>" : "") +
+        (shots ? '<div class="gallery"><h2>Screenshots and Videos</h2><div class="shots">' + shots + "</div></div>" : "") +
+      "</article>";
+  }
+
+  function renderSkills() {
+    views.skills.innerHTML =
+      '<div class="page page-wide">' +
+        '<a class="back-btn" href="#/">← Projects</a>' +
+        '<p class="kicker">Skills</p>' +
+        "<h1>How I build</h1>" +
+        '<p class="lede">Skills taken from the projects on the home graph — not a generic list.</p>' +
+        '<div class="skill-grid">' + SKILL_GROUPS.map((g) =>
+          '<section class="card"><h2>' + escapeHtml(g.title) + "</h2><p>" + escapeHtml(g.text) +
+          '</p><div class="chips">' + g.chips.map((c) => '<span class="chip">' + escapeHtml(c) + "</span>").join("") +
+          "</div></section>"
+        ).join("") + "</div>" +
+        '<div class="page-links" style="margin-top:28px">' +
+          '<a class="btn btn-solid" href="https://www.linkedin.com/in/teo-berbic" target="_blank" rel="noopener noreferrer">LinkedIn</a>' +
+        "</div>" +
+        '<footer class="mini">Teo Berbic · Endicott College</footer>' +
+      "</div>";
+  }
+
+  function renderGithub() {
+    views.github.innerHTML =
+      '<div class="page page-wide">' +
+        '<a class="back-btn" href="#/">← Projects</a>' +
+        '<p class="kicker">GitHub</p>' +
+        "<h1>Repositories</h1>" +
+        '<p class="lede">School work is public. Newer personal tooling is private for now.</p>' +
+        '<div class="page-links"><a class="btn" href="https://github.com/teoberbic" target="_blank" rel="noopener noreferrer">github.com/teoberbic</a></div>' +
+        '<div class="repo-grid">' + REPOS.map((r) =>
+          '<article class="card"><h2>' + escapeHtml(r.name) + "</h2><p>" + escapeHtml(r.blurb) + "</p>" +
+          (r.private ? '<span class="priv">Private for now</span>' : "") +
+          '<div class="page-links"><a class="btn" href="' + escapeHtml(r.href) + '" target="_blank" rel="noopener noreferrer">Open on GitHub</a></div></article>'
+        ).join("") + "</div>" +
+      "</div>";
+  }
+
+  function renderResume() {
+    const has = Boolean(RESUME_URL);
+    let body;
+    if (has) {
+      body =
+        '<img class="resume-img" src="resume-page-1.png" alt="Teo Berbic resume" style="width:100%;max-width:820px;height:auto;display:block;border-radius:8px;margin:0 0 16px;background:#fff"/>' +
+        '<div class="page-links"><a class="btn btn-solid" href="' + escapeHtml(RESUME_URL) + '" target="_blank" rel="noopener noreferrer">Open resume PDF</a></div>';
+    } else {
+      body =
+        '<div class="empty">' +
+          "<strong>Resume PDF coming</strong>" +
+          "<p>The file will embed here once the resume URL is set.</p>" +
+          '<a class="btn" aria-disabled="true">Download resume</a>' +
+        "</div>";
+    }
+    views.resume.innerHTML =
+      '<div class="page page-wide">' +
+        '<a class="back-btn" href="#/">← Projects</a>' +
+        '<p class="kicker">Resume</p>' +
+        "<h1>Resume</h1>" +
+        body +
+      "</div>";
+  }
+
+  function route(instant) {
+    const r = parseRoute();
+    if (r.name === "project") renderProject(r.id);
+    if (r.name === "skills") renderSkills();
+    if (r.name === "github") renderGithub();
+    if (r.name === "resume") renderResume();
+    showView(r.name, instant);
+  }
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (parseRoute().name === "home") {
+        renderGraph();
+        revealNodes();
+      }
+    }, 80);
+  });
+  window.addEventListener("hashchange", () => route(false));
+
+  setupSvg();
+  route(true);
+
+  (function () {
+    const lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.innerHTML = '<span class="lb-x">×</span><img alt=""/><div class="lb-cap"></div>';
+    document.body.appendChild(lb);
+    const close = () => lb.classList.remove("open");
+    lb.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    document.addEventListener("click", (e) => {
+      const img = e.target.closest && e.target.closest("figure.shot img");
+      if (!img) return;
+      lb.querySelector("img").src = img.src;
+      lb.querySelector(".lb-cap").textContent = img.alt || "";
+      lb.classList.add("open");
+    });
+  })();
+  </script>
+</body>
+</html>
+
+
+
+
